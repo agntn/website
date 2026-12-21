@@ -10,7 +10,7 @@ allowBuilds:
 
 catalogs:
   deps:
-    docus: 5.15.0
+    docus: 5.15.1
     nuxt: 4.6.4
   dev:
     "@iconify-json/lucide": 1.2.139
