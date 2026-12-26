@@ -56,6 +56,9 @@ const SNIPPETS: Record<string, Snippet> = {
   credentials: { symbol: "resolve", path: "/github", setup: "", call: "resolve()", result: "{ token, source, origin } | null, from the gh login you already have" },
   sessions: { symbol: "create", setup: 'create("claude")', call: "list()", result: "[{ id, source, updatedAt, messages }], newest first" },
   databases: { symbol: "open", setup: 'await open("shop.db")', call: 'query("SELECT id, total FROM orders", { limit: 5 })', result: "{ columns, rows, more, cut }, and a write would be refused" },
+  signatures: { symbol: "recover", setup: "", call: 'recover("gm", { chain: "ethereum", signature: "0x95dc…cd1c" })', result: '{ publicKey: "0479be…d4b8", address: "0x7E5F…5Bdf" }' },
+  transactions: { symbol: "recoverSigner", path: "/evm", setup: "", call: 'recoverSigner("0xf867…a33a")', result: '{ address: "0xA1E4…63b4", publicKey, hash, r, s, z }' },
+  documents: { symbol: "read", setup: "", call: 'read(await (await fetch("https://bitcoin.org/bitcoin.pdf")).bytes(), { pages: "7" })', result: "{ format, pages, attachments, losses } for all ten formats" },
   ox: {
     symbol: "oxlint",
     path: "/oxlint",
