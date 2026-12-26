@@ -45,6 +45,7 @@ const page = (library, index) => {
 \`\`\`bash
 pnpm add @agntn/${library.key}
 \`\`\`
+
 `;
   return {
     file: `${number}.${library.key}.md`,
@@ -58,8 +59,7 @@ navigation:
 ::library-facts{name="${library.key}"}
 ::
 
-${install}
-## Providers
+${install}## Providers
 
 ${library.providers.map((provider) => `- ${providerPhrase(provider)}`).join("\n")}
 

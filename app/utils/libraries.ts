@@ -331,6 +331,39 @@ export const LIBRARIES: readonly LibraryInfo[] = [
     surfaces: ["library", "cli", "ai", "mcp", "pi", "omp"],
   }),
   define({
+    key: "signatures",
+    description: "Sign and verify messages in each chain's own format, from Core's signmessage and BIP322 to EIP-712 and OpenPGP. Most need only the address.",
+    group: "chain",
+    status: "npm",
+    icon: "i-lucide-signature",
+    site: null,
+    repo: true,
+    providers: ["Bitcoin signmessage", "BIP322", "EIP-191", "TIP-191", "EIP-712", "Ed25519", "ADR-036", "SEP-53", "Sui", "Polkadot", "XRPL", "Monero SigV2", "OpenPGP"],
+    surfaces: ["library", "cli", "ai", "mcp", "pi", "omp"],
+  }),
+  define({
+    key: "transactions",
+    description: "Shows who signed a raw Bitcoin or EVM transaction, with r, s, z and the key. Also script addresses and output descriptors. It won't sign or send anything.",
+    group: "chain",
+    status: "npm",
+    icon: "i-lucide-receipt-text",
+    site: null,
+    repo: true,
+    providers: ["Bitcoin", "Bitcoin Cash", "EVM chains"],
+    surfaces: ["library", "cli", "ai", "mcp", "pi", "omp"],
+  }),
+  define({
+    key: "documents",
+    description: "Reads PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, RTF and HTML files as Markdown or text. Tells you what got lost on the way.",
+    group: "data",
+    status: "npm",
+    icon: "i-lucide-file-text",
+    site: null,
+    repo: true,
+    providers: ["PDF", "DOCX", "XLSX", "PPTX", "ODT", "ODS", "ODP", "EPUB", "RTF", "HTML"],
+    surfaces: ["library", "cli", "ai", "mcp", "pi", "omp"],
+  }),
+  define({
     key: "nodes",
     description: "Node access over HTTP and WebSocket RPC across Bitcoin, Decred, EVM, Solana and Arweave. Public endpoint resolved for you, or bring your own.",
     group: "chain",
@@ -379,9 +412,9 @@ export const LIBRARIES: readonly LibraryInfo[] = [
 export const GROUPS: readonly { readonly key: LibraryGroup; readonly label: string; readonly blurb: string }[] = [
   { key: "web", label: "Web", blurb: "Search, read, archive and discover pages." },
   { key: "code", label: "Code", blurb: "Registries, forges, credentials and shared tooling." },
-  { key: "chain", label: "Chains", blurb: "Keys, curves, nodes, explorers, puzzles and NFT data." },
+  { key: "chain", label: "Chains", blurb: "Keys, curves, signatures, transactions, nodes, explorers, puzzles and NFT data." },
   { key: "agents", label: "Agents", blurb: "Harnesses, tools, sessions, memory and wiki." },
-  { key: "data", label: "Data", blurb: "Ciphers, hashes, encodings, compressions, maps, lyrics, books, databases and storage." },
+  { key: "data", label: "Data", blurb: "Ciphers, hashes, encodings, compressions, maps, lyrics, books, documents, databases and storage." },
 ];
 
 export const SURFACES: readonly { readonly key: string; readonly label: string; readonly blurb: string; readonly icon: string }[] = [
